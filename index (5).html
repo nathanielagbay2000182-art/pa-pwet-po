@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ff6fa5">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brain Test"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Abigail’s Brain Test 🧠💗</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pk:#ff6fa5;--pd:#d6336f;--pl:#ffd6e6;--ink:#3a1230;--ui:'Fredoka','Nunito','Segoe UI Rounded',system-ui,sans-serif;--hand:'Caveat','Bradley Hand',cursive}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--ui);color:var(--ink);user-select:none;-webkit-user-select:none;
+background:linear-gradient(90deg,transparent 46px,rgba(255,90,120,.45) 46px 48px,transparent 48px),repeating-linear-gradient(#fff9fb 0 27px,#cfe3f5 27px 29px)}
+.dd{position:fixed;pointer-events:none;opacity:.4;stroke:#c87aa0;fill:none;stroke-width:3;stroke-linecap:round}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--pk);box-shadow:0 4px 0 var(--pd);color:#fff}
+.lvl{flex:1;font-weight:700;font-size:1.15rem;letter-spacing:.04em}
+.bar button,.bar b{border:0;border-radius:14px;background:rgba(255,255,255,.25);color:#fff;font:700 1rem var(--ui);padding:.4rem .7rem;cursor:pointer}
+#b{position:fixed;inset:0;padding:calc(76px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+#b>div{width:min(460px,100%);margin:auto 0}
+#b.in>div{animation:in .5s cubic-bezier(.2,1.2,.4,1)}@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.mas{display:block;margin:0 auto .4rem;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(214,51,111,.25))}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:bk 4s infinite}@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.m2,.m3{display:none}.happy .m1,.sad .m1{display:none}.happy .m2{display:inline}.sad .m3{display:inline}.sad{animation:sk .5s}
+@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ttl{font:700 2.6rem/1.05 var(--ui);color:var(--pk);text-align:center;margin:.2rem 0 .6rem;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 5px 0 var(--pd)}
+.q{background:#fff;border:4px solid var(--pk);border-radius:22px;box-shadow:0 6px 0 var(--pd);padding:1rem 1rem;margin:.4rem 0 1rem;text-align:center;font-weight:600;font-size:1.3rem;line-height:1.35}
+p{line-height:1.5;margin-bottom:.7rem;text-align:center;font-weight:500}.sm{font-size:.9rem;opacity:.8}.tag{font-weight:700;color:var(--pd);text-align:center;margin-top:.2rem}
+.opt{display:block;width:100%;margin:.65rem 0;padding:.85rem 1rem;border:0;border-radius:18px;font:700 1.2rem var(--ui);color:#fff;background:var(--pk);cursor:pointer;box-shadow:0 6px 0 var(--pd);transition:transform .1s,box-shadow .1s}
+.opt:nth-of-type(even){background:#ff92bb}.opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pd)}
+.opt:focus-visible,.lnk:focus-visible,.env:focus-visible,.bar button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.opt.ok{background:#2fbf71!important;box-shadow:0 6px 0 #1b8a4f}.opt.bad{background:#a9a2ad!important;box-shadow:0 6px 0 #7b747f;animation:sk .5s}.opt.sel{outline:4px solid #ffe14d}.opt.nxt{background:var(--ink)!important;box-shadow:0 6px 0 #000}
+.lnk{display:block;margin:.5rem auto 0;background:none;border:0;font:600 1rem var(--ui);color:var(--pd);text-decoration:underline;cursor:pointer}
+textarea{width:100%;margin-top:.3rem;padding:.7rem;min-height:66px;border:3px solid var(--pl);border-radius:16px;font:1rem var(--ui);color:var(--ink);resize:vertical;background:#fff}
+#fb{min-height:1.6em;font-weight:700;color:var(--pd)}
+.tt{position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top,0px));z-index:30;width:min(90vw,360px);transform:translate(-50%,-14px);opacity:0;pointer-events:none;padding:.8rem 1rem;border-radius:18px;background:#fff;border:3px solid var(--pk);box-shadow:0 6px 0 var(--pd);text-align:center;font-weight:600;transition:all .5s}.tt.show{opacity:1;transform:translate(-50%,0)}
+.env{position:relative;display:block;width:min(270px,74%);height:176px;margin:.6rem auto;cursor:pointer;background:none;border:0;padding:0}
+.eb{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#ffb3d1,#ff6fa5);box-shadow:0 8px 0 var(--pd)}
+.ef{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(#ff8fbb,#f0508f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s,z-index 0s .5s;z-index:3}
+.env.open .ef{transform:rotateX(180deg);z-index:0}.seal{position:absolute;left:50%;top:46%;margin:-14px;z-index:4;font-size:28px;transition:opacity .5s}.env.open .seal{opacity:0}
+.paper{max-height:0;opacity:0;overflow:hidden;transition:max-height 2.6s,opacity 1.6s .4s;background:repeating-linear-gradient(#fffefb 0 31px,#f6dbe7 31px 32px);border-radius:6px 20px 20px 6px;border:3px solid var(--pk)}
+.paper.open{max-height:1800px;opacity:1;margin-bottom:1rem}.paper div{padding:.9rem 1rem .5rem 1.4rem;font:500 1.4rem/32px var(--hand);text-align:left}.paper p{text-align:left;margin-bottom:32px;font-weight:500}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.mas,.eye{animation:none}}
+</style>
+</head>
+<body>
+<svg class="dd" style="left:8px;top:92px" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="12" stroke-dasharray="5 4" stroke-width="8"/><circle cx="23" cy="23" r="5"/></svg>
+<svg class="dd" style="right:10px;top:96px" width="40" height="52" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 4a15 15 0 0 1 9 27v7H11v-7A15 15 0 0 1 20 4zM14 44h12M16 49h8"/></svg>
+<svg class="dd" style="left:12px;bottom:14%" width="50" height="50" viewBox="0 0 50 50" aria-hidden="true"><path d="M17 6v38M33 6v38M6 17h38M6 33h38"/><path d="M8 8l8 8M16 8l-8 8" stroke="#ff6fa5"/></svg>
+<svg class="dd" style="right:10px;bottom:10%" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="28" rx="24" ry="9"/><ellipse cx="28" cy="28" rx="24" ry="9" transform="rotate(60 28 28)"/><ellipse cx="28" cy="28" rx="24" ry="9" transform="rotate(120 28 28)"/><circle cx="28" cy="28" r="3"/></svg>
+<div class="bar"><span class="lvl" id="lvl">BRAIN TEST</span><button id="snd" aria-label="Sound">🔊</button><button id="hint" aria-label="Hint">💡 3</button><b id="sc">⭐ 0</b></div>
+<div class="tt" id="tt" role="status"></div>
+<div id="b"></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+<script>
+(function(){
+'use strict';
+const NAME='Abigail',FROM='';/* FROM = your name, signs the letter */
+const FORM='';/* Formspree form ID, e.g. 'xyzabcde' from https://formspree.io/f/xyzabcde */
+const $=id=>document.getElementById(id),b=$('b');
+const TR=[{q:'A farmer has 17 sheep. All but 9 run away. How many are left?',o:['8','9','17','0'],c:1,e:'“All but 9” means 9 stay. Sneaky! 🐑',h:'Read “all but” again 👀'},
+{q:'Which weighs more: 1 kg of feathers or 1 kg of bricks?',o:['Feathers','Bricks','The same','Depends on the bird'],c:2,e:'1 kg is 1 kg! 🪶🧱',h:'Think about what “kg” means ⚖️'},
+{q:'How many months have 28 days?',o:['1','2','6','All 12'],c:3,e:'Every month has at least 28 days. 😏',h:'Not just February 😉'},
+{q:'Tap the BIGGEST number',o:['9','100','7','42'],st:['2.6rem','.9rem','3.1rem','1.5rem'],c:1,e:'Biggest number, not biggest text. 100 wins! 🔢',h:'Look at the value, not the size 👀'},
+{q:'What comes next?<br><b>M · T · W · T · F · S · ?</b>',o:['S','M','Z','T'],c:0,e:'Days of the week. Sunday! 📅',h:'Say the days out loud 🗓️'},
+{q:'What gets wetter the more it dries?',o:['A sponge','A towel','The rain','A fish'],c:1,e:'A towel! 🧺',h:'You use it after a shower 🚿'}];
+const HQ=[{q:'What is your biggest trauma?',note:'Only share what feels comfortable. You can skip this one. 💗',o:['Heartbreak 💔','Betrayal / trust issues','Family stuff','Losing someone','Failure and pressure','I’d rather not say 🙂']},
+{q:'How long have you been single?',o:['Just recently','A few months','About a year','Years already 😅','Single and thriving ✨','Prefer not to say']},
+{q:'If you got a chance to be in a relationship again, what would it be like?',o:['Someone who makes me laugh','Someone patient and kind','Someone who’s really there','Slow and sincere, no rush','Not ready yet, and that’s okay']}];
+const ST=[...TR.map(t=>({t:1,...t})),...HQ.map(h=>({t:0,...h}))];
+let score=0,ans=[],hints=3,snd=true,done=0,cur=0,ac;
+/* sound */
+function beep(f,d,t){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(880,.2),110)},bad=()=>beep(160,.3,'sawtooth');
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'🔊':'🔇'};
+/* brain mascot */
+const CI=[[60,62,38],[100,42,36],[140,62,38],[46,102,36],[154,102,36],[75,124,38],[125,124,38],[100,88,40]];
+const brain=w=>`<svg id="mas" class="mas" viewBox="0 0 200 170" width="${w}" aria-hidden="true"><g stroke="#d6336f" stroke-width="5" fill="#ff8fb8">${CI.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g><g fill="#ff8fb8">${CI.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]-2.5}"/>`).join('')}</g>
+<g fill="none" stroke="#d6336f" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M68 56q14 8 4 22M132 56q-14 8-4 22M42 100q14-6 22 6M158 100q-14-6-22 6M100 24q-8 14 0 26"/></g>
+<g class="eye"><ellipse cx="80" cy="92" rx="10" ry="12" fill="#fff"/><circle cx="82" cy="94" r="5.5" fill="#3a1230"/></g><g class="eye"><ellipse cx="120" cy="92" rx="10" ry="12" fill="#fff"/><circle cx="122" cy="94" r="5.5" fill="#3a1230"/></g>
+<path class="m1" d="M84 114q16 12 32 0" fill="none" stroke="#3a1230" stroke-width="4" stroke-linecap="round"/><path class="m2" d="M82 110q18 24 36 0z" fill="#3a1230"/><path class="m3" d="M84 122q16-12 32 0" fill="none" stroke="#3a1230" stroke-width="4" stroke-linecap="round"/></svg>`;
+let mt;function mood(m){const e=$('mas');if(!e)return;e.setAttribute('class','mas '+m);clearTimeout(mt);mt=setTimeout(()=>e.setAttribute('class','mas'),1700)}
+let tt;function toast(m){const t=$('tt');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+function view(h){b.innerHTML='<div>'+h+'</div>';b.scrollTop=0;b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}
+function hud(){$('sc').textContent='⭐ '+score;$('hint').textContent='💡 '+hints}
+$('hint').onclick=()=>{const s=ST[cur];if(!s||!s.t||done)return toast(s&&!s.t?'No hints here. Just be you 💗':'Hints are for the brain levels 💡');if(!hints)return toast('No hints left 😅');hints--;hud();toast(s.h)};
+function intro(){score=0;ans=[];hints=3;cur=0;hud();$('lvl').textContent='BRAIN TEST';
+view(`${brain(190)}<h1 class="ttl">${NAME}’s<br>Brain Test</h1><p>Six tricky levels, then three bonus levels just for fun. No wrong answers on the bonus ones.</p><p class="sm">🔒 Your answers stay on your phone. They’re only sent if you choose to tap “send” at the very end.</p><button class="opt" id="st">PLAY ▶</button>`);$('st').onclick=()=>{good();step(0)}}
+function step(i){cur=i;done=0;if(i>=ST.length)return result();const s=ST[i];$('lvl').textContent=s.t?'LEVEL '+(i+1):'BONUS '+(i-5);hud();
+if(s.t){view(`${brain(84)}<div class="q">${s.q}</div>${s.o.map((o,k)=>`<button class="opt" data-k="${k}"${s.st?` style="font-size:${s.st[k]}"`:''}>${o}</button>`).join('')}<p id="fb"></p><button class="opt nxt" id="nx" style="display:none">Next ➜</button>`);
+const bt=[...b.querySelectorAll('[data-k]')];
+bt.forEach((x,k)=>x.onclick=()=>{if(done)return;done=1;if(k===s.c){score++;x.classList.add('ok');mood('happy');good();confetti();$('fb').textContent='Correct! '+s.e}else{x.classList.add('bad');bt[s.c].classList.add('ok');mood('sad');bad();$('fb').textContent='Oops! '+s.e}hud();$('nx').style.display='block'});
+$('nx').onclick=()=>step(i+1)}
+else{view(`${brain(84)}<p class="tag">Bonus level 💗</p><div class="q">${s.q}</div>${s.note?`<p class="sm">${s.note}</p>`:''}${s.o.map(o=>`<button class="opt chip">${o}</button>`).join('')}<textarea id="tx" placeholder="Or say it in your own words (optional)" maxlength="300" aria-label="Your own words"></textarea><button class="opt nxt" id="nx">Next ➜</button><button class="lnk" id="sk">Skip this one</button>`);
+let pick='';const ch=[...b.querySelectorAll('.chip')];
+ch.forEach(c=>c.onclick=()=>{ch.forEach(x=>x.classList.remove('sel'));c.classList.add('sel');pick=c.textContent;mood('happy');beep(740,.1)});
+$('nx').onclick=()=>{ans.push({q:s.q,a:pick,t:$('tx').value.trim()});step(i+1)};$('sk').onclick=()=>{ans.push({q:s.q,a:'(skipped)',t:''});step(i+1)}}}
+function result(){$('lvl').textContent='RESULT';const T=['Certified dreamer ☁️','Cute tries 😄','Cute tries 😄','Sharp brain 🧠','Sharp brain 🧠','Almost genius ✨','Genius mode 🧠✨'][score];good();confetti();
+view(`${brain(150)}<h1 class="ttl">Brain score<br>${score}/6</h1><div class="q">${T}</div><p>Heart reading: <b>brave, real, and a little bit mysterious 💗</b></p><p class="sm">Thanks for playing, ${NAME}. There’s one more thing…</p><button class="opt" id="lt">Open your letter 💌</button>`);setTimeout(()=>mood('happy'),50);$('lt').onclick=letter}
+function letter(){$('lvl').textContent='A LETTER';view(`<h1 class="ttl" style="font-size:2rem">A little letter 💌</h1><button class="env" id="env" aria-label="Open the envelope"><div class="eb"></div><div class="seal">💗</div><div class="ef"></div></button><p class="sm" id="eh">Tap the envelope</p>
+<div class="paper" id="pp"><div><p>Hi ${NAME},</p><p>We met last night, and I’ve been smiling a little since. I’m not usually this bold, so I made you this silly little test instead of overthinking a message. HAHAHA. 😅</p>
+<p>Honestly, I don’t know you well yet, and I don’t want to pretend I do. What I noticed was simple: kalmado nimong presensya, ug nindot kaayo imong smile.</p>
+<p>About those serious questions: you don’t owe me any answers. Keep them, skip them, or tell me someday if you ever feel like it. I’d just like to actually know you, one slow conversation at a time.</p>
+<p>No pressure, no expectations. If it’s not your thing, that’s totally okay too. Salamat gihapon for the good vibes last night.</p>
+<p>P.S. Did you beat my brain-test score? 😏</p><p>— ${FROM||'Someone who met you last night'} 💗</p></div></div>
+<div id="end" style="display:none">${FORM?`<p class="sm">Totally optional. Tapping this sends your answers (and only your answers) to ${FROM||'the person who made this'} one time.</p><button class="opt" id="sd">Send my answers 💌</button>`:''}<button class="opt" id="cp">Copy my answers (optional)</button><textarea id="ta" readonly style="display:none" aria-label="Your answers"></textarea><button class="opt nxt" id="pa">Play again 🔁</button></div>`);
+$('env').onclick=()=>{const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');$('eh').textContent='';good();confetti();
+setTimeout(()=>{$('pp').classList.add('open');$('pp').scrollIntoView({behavior:'smooth',block:'center'})},900);setTimeout(()=>{$('end').style.display='block';$('end').scrollIntoView({behavior:'smooth',block:'end'})},4300)};
+const txt=()=>`${NAME}'s answers (brain score ${score}/6)\n`+ans.map(x=>`• ${x.q}\n  ${[x.a,x.t].filter(Boolean).join(' / ')||'(no answer)'}`).join('\n');
+if(FORM)$('sd').onclick=()=>{const d=$('sd');d.disabled=true;d.textContent='Sending…';
+fetch('https://formspree.io/f/'+FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:NAME,score:score+'/6',answers:txt(),_subject:NAME+' finished your brain test 💗'})})
+.then(r=>{if(!r.ok)throw 0;d.textContent='Sent 💗 Thank you!';confetti()}).catch(()=>{d.disabled=false;d.textContent='Couldn’t send. Tap to try again'})};
+$('cp').onclick=()=>{const t=txt(),ok=()=>$('cp').textContent='Copied 💗 paste it wherever you like',nb=()=>{$('ta').value=t;$('ta').style.display='block';$('ta').select()};
+navigator.clipboard?navigator.clipboard.writeText(t).then(ok,nb):nb()};$('pa').onclick=intro}
+/* confetti */
+const cv=$('cv'),cx=cv.getContext('2d');let K=[],run=0;
+function confetti(){const W=cv.width=innerWidth,H=cv.height=innerHeight;for(let i=0;i<50;i++)K.push({x:W/2,y:H*.4,vx:(Math.random()-.5)*13,vy:-Math.random()*12-2,r:Math.random()*6,vr:Math.random()*.3,c:['#ff6fa5','#ffe14d','#ff92bb','#7be0c3','#fff'][i%5],l:1});if(!run){run=1;fr()}}
+function fr(){cx.clearRect(0,0,cv.width,cv.height);K=K.filter(p=>p.l>0);K.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=p.vr;p.l-=.014;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-4,-2,9,5);cx.restore()});K.length?requestAnimationFrame(fr):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
+intro();
+})();
+</script>
+</body>
+</html>
